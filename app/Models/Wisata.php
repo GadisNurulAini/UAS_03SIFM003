@@ -9,14 +9,21 @@ class Wisata extends Model
     protected $table = 'wisata';
     protected $primaryKey = 'id_wisata';
 
-        protected $fillable = [
-        'id_wisata', 'gambar', 'nama_wisata', 'lokasi',
-        'harga_tiket', 'jam_operasional', 'deskripsi',
+    protected $fillable = [
+        'id_wisata',
+        'gambar',
+        'nama_wisata',
+        'lokasi',
+        'harga_tiket',
+        'jam_operasional',
+        'deskripsi',
     ];
 
     public function getGambarUrlAttribute(): ?string
     {
-        return $this->gambar ? asset('storage/' . $this->gambar) : null;
+        return $this->gambar
+            ? asset('wisata/' . basename($this->gambar))
+            : null;
     }
 
     public function getHargaFormatAttribute(): string
